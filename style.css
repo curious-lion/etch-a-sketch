@@ -1,0 +1,25 @@
+:root {
+    --square-size: 6vw;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#grid .square {
+    width: var(--square-size);
+    height: var(--square-size);
+
+    /* TO REMOVE - ONLY FOR VISUALIZATION PURPOSES */
+    border: 1px solid black; 
+    padding: 8px;
+}
