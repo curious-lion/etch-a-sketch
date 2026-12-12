@@ -18,8 +18,8 @@
 #grid .square {
     width: var(--square-size);
     height: var(--square-size);
+}
 
-    /* TO REMOVE - ONLY FOR VISUALIZATION PURPOSES */
-    border: 1px solid black; 
-    padding: 8px;
+#grid .square:hover {
+    background-color: black;
 }
