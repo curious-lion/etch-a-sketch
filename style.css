@@ -19,7 +19,3 @@
     width: var(--square-size);
     height: var(--square-size);
 }
-
-#grid .square:hover {
-    background-color: black;
-}
