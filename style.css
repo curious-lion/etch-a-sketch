@@ -11,7 +11,11 @@
     border: 0;
 }
 
-#change-grid {
+#buttons {
+    display: flex;
+}
+
+button {
     display: block;
 
     text-align: center;
@@ -24,6 +28,10 @@
     background-color: var(--primary-color);
     border: 2px solid var(--secondary-color);
     border-radius: 8px;
+}
+
+button.disabled {
+    opacity: 0.3;
 }
 
 #change-grid:hover {

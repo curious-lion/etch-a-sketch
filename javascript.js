@@ -2,8 +2,10 @@ const MAX_GRID_SIZE = 100;
 const MIN_GRID_SIZE = 10;
 
 const grid = document.querySelector("#grid");
-const button = document.querySelector("#change-grid");
-button.addEventListener("click", updateGrid)
+const changeGridButton = document.querySelector("#change-grid");
+const randomColorButton = document.querySelector("#random-color");
+changeGridButton.addEventListener("click", updateGrid)
+randomColorButton.addEventListener("click", () => randomColorButton.classList.toggle("disabled"));
 
 function generateGrid() {
     const gridSize = getCssGridSize();
