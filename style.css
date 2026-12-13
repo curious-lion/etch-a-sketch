@@ -9,6 +9,18 @@
     margin: 0;
     padding: 0;
     border: 0;
+    font-family: Verdana, Tahoma, sans-serif;
+}
+
+#header {
+    text-align: center;
+    color: var(--secondary-color);
+    margin-bottom: 24px;
+}
+
+h1 {
+    margin-top: 12px;
+    margin-bottom: 24px;
 }
 
 #buttons {
