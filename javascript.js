@@ -4,8 +4,9 @@ const MIN_GRID_SIZE = 10;
 const grid = document.querySelector("#grid");
 const changeGridButton = document.querySelector("#change-grid");
 const randomColorButton = document.querySelector("#random-color");
+
 changeGridButton.addEventListener("click", updateGrid)
-randomColorButton.addEventListener("click", () => randomColorButton.classList.toggle("disabled"));
+randomColorButton.addEventListener("click", toggleColorButton);
 
 function generateGrid() {
     const gridSize = getCssGridSize();
@@ -15,9 +16,23 @@ function generateGrid() {
     for (let i = 0; i < (numberSquares); i++) {
         const square = document.createElement("div");
         square.classList.add("square");
-        square.addEventListener("mouseenter", () => square.style.backgroundColor = "black");
+        square.addEventListener("mouseenter", () => draw(square));
         grid.appendChild(square);
     }
+}
+
+function draw(square) {
+    if (randomColorButton.classList.contains("disabled")) {
+        square.style.backgroundColor = "#000000";
+    } else {
+        square.style.backgroundColor = getRandomColor();
+    }
+}
+
+function toggleColorButton() {
+    randomColorButton.classList.toggle("disabled");
+    clearGrid();
+    generateGrid();
 }
 
 function getGridSizeFromUser() {
@@ -61,6 +76,15 @@ function getCssGridSize() {
 function setCssGridSize(value) {
     const grid = document.querySelector("#grid");
     grid.style.setProperty("--grid-size", value);
+}
+
+function getRandomColor() {
+    const hexValues = "0123456789ABCDEF";
+    let color = "#";
+    for (let i = 0; i < 6; i++) {
+        color += hexValues[Math.floor(Math.random() * 16)];
+    }
+    return color;
 }
 
 generateGrid();
