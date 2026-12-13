@@ -5,9 +5,9 @@ const grid = document.querySelector("#grid");
 const button = document.querySelector("#change-grid");
 button.addEventListener("click", updateGrid)
 
-let gridSize = 16
-
 function generateGrid() {
+    const gridSize = getCssGridSize();
+
     const numberSquares = gridSize * gridSize;
 
     for (let i = 0; i < (numberSquares); i++) {
@@ -19,6 +19,8 @@ function generateGrid() {
 }
 
 function getGridSizeFromUser() {
+    const gridSize = getCssGridSize();
+
     while(true) {
         const input = prompt(`Enter the number of squares per side (${MIN_GRID_SIZE} - ${MAX_GRID_SIZE}):`, gridSize);
 
@@ -39,11 +41,9 @@ function updateGrid() {
         return;
     }
 
-    gridSize = input;
-    updateGridMeasurements();
+    setCssGridSize(input);
     clearGrid();
     generateGrid();
-    console.log(gridSize)
 }
 
 function clearGrid() {
@@ -51,12 +51,14 @@ function clearGrid() {
         grid.removeChild(grid.firstChild);
     }
 }
- 
-function updateGridMeasurements() {
-    const squareSize = Math.floor(100 / gridSize);
-    const gridWidth = gridSize * squareSize;
-    document.documentElement.style.setProperty("--square-size", squareSize + "vw");
-    document.documentElement.style.setProperty("--grid-width", gridWidth + "vw");
+
+function getCssGridSize() {
+    return Number(window.getComputedStyle(document.querySelector("#grid")).getPropertyValue("--grid-size"));
+}
+
+function setCssGridSize(value) {
+    const grid = document.querySelector("#grid");
+    grid.style.setProperty("--grid-size", value);
 }
 
 generateGrid();

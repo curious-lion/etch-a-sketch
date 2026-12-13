@@ -1,6 +1,4 @@
 :root {
-    --square-size: 6vw;
-    --grid-width: 96vw;
     --primary-color: rgb(200, 255, 237);
     --secondary-color: rgb(0, 92, 62);
     --hover-color: aquamarine;
@@ -33,16 +31,19 @@
 }
 
 #grid {
+    --grid-size: 16;
+
     box-sizing: content-box;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 / 1;
     margin: 0 auto;
-    width: var(--grid-width);
     border: 1px solid black;
 }
 
 #grid .square {
-    width: var(--square-size);
-    height: var(--square-size);
+    flex: 0 0 calc(100% / var(--grid-size));
+    height: calc(100% / var(--grid-size));
 }
