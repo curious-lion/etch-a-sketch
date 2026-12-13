@@ -24,7 +24,9 @@ function generateGrid() {
 function draw(square) {
     if (randomColorButton.classList.contains("disabled")) {
         square.style.backgroundColor = "#000000";
+        square.style.opacity = Number(square.style.opacity) + 0.1;
     } else {
+        square.style.opacity = 1;
         square.style.backgroundColor = getRandomColor();
     }
 }

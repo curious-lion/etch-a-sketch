@@ -57,4 +57,5 @@ button:hover {
 #grid .square {
     flex: 0 0 calc(100% / var(--grid-size));
     height: calc(100% / var(--grid-size));
+    opacity: 0;
 }
